@@ -1,0 +1,137 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f9f4;
+  color: #333;
+}
+
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #4CAF50;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+/* Flip Card */
+.flip-card {
+  perspective: 1000px;
+  height: 220px; /* default size - slightly smaller for a cleaner layout */
+  max-width: 360px;
+  margin: 0 auto;
+  touch-action: manipulation; /* improves tap responsiveness on touch devices */
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+/* .flip-card-inner uses its transition set earlier and doesn't need an empty rule here */
+
+/* Hover flip only for devices that support hover (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Class-based flip for click/tap (used by JS) */
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 1rem;
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+  transform: rotateY(180deg);
+}
+
+/* Icon styling: smaller, circular, subtle background and shadow for a professional look */
+.flip-card i {
+  font-size: 1.8rem; /* smaller, more refined */
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.08); /* subtle contrast against green */
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1), box-shadow 240ms ease;
+}
+
+/* Slight pop on hover for affordance (keeps subtle and professional) */
+.flip-card:hover .flip-card-inner .flip-card-front i {
+  transform: translateZ(8px) scale(1.06);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+/* Also scale when the card is flipped via class (useful for click/tap) */
+.flip-card.is-flipped .flip-card-front i,
+.flip-card.is-flipped .flip-card-back i {
+  transform: translateZ(8px) scale(1.04);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card, .flip-card-inner, .flip-card i {
+    transition: none !important;
+  }
+}
+
+/* Make cards more compact on narrow screens */
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .flip-card {
+    height: 180px;
+    max-width: 320px;
+  }
+
+  .flip-card i {
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+}

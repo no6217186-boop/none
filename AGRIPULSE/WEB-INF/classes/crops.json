@@ -1,0 +1,72 @@
+{
+  "paddy": {
+    "best_months": ["June", "July", "August"],
+    "min_temp": 25,
+    "max_temp": 35,
+    "rain_required": "high",
+    "name_ta": "நெல்"
+  },
+  "wheat": {
+    "best_months": ["November", "December", "January"],
+    "min_temp": 10,
+    "max_temp": 20,
+    "rain_required": "low",
+    "name_ta": "கோதுமை"
+  },
+  "maize": {
+    "best_months": ["July", "August", "September"],
+    "min_temp": 20,
+    "max_temp": 30,
+    "rain_required": "medium",
+    "name_ta": "மக்காச்சோளம்"
+  },
+  "sugarcane": {
+    "best_months": ["February", "March"],
+    "min_temp": 21,
+    "max_temp": 27,
+    "rain_required": "medium",
+    "name_ta": "கரும்பு"
+  },
+  "cotton": {
+    "best_months": ["April", "May", "June"],
+    "min_temp": 20,
+    "max_temp": 30,
+    "rain_required": "low",
+    "name_ta": "பருத்தி"
+  },
+  "groundnut": {
+    "best_months": ["June", "July", "August"],
+    "min_temp": 25,
+    "max_temp": 30,
+    "rain_required": "medium",
+    "name_ta": "நிலக்கடலை"
+  },
+  "millet": {
+    "best_months": ["July", "August", "September"],
+    "min_temp": 20,
+    "max_temp": 32,
+    "rain_required": "low",
+    "name_ta": "கம்பு"
+  },
+  "ragi": {
+    "best_months": ["June", "July", "August"],
+    "min_temp": 20,
+    "max_temp": 28,
+    "rain_required": "medium",
+    "name_ta": "கேழ்வரகு"
+  },
+  "pulses": {
+    "best_months": ["September", "October", "November"],
+    "min_temp": 18,
+    "max_temp": 28,
+    "rain_required": "low",
+    "name_ta": "பருப்பு வகைகள்"
+  },
+  "banana": {
+    "best_months": ["January", "February", "March"],
+    "min_temp": 25,
+    "max_temp": 35,
+    "rain_required": "high",
+    "name_ta": "வாழை"
+  }
+}

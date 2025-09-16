@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌾 Farmer Weather & Crop Suggestion</title>
+</head>
+<body>
+  <h1>🌾 Farmer Weather & Crop Guide</h1>
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="ta">தமிழ்</option>
+  </select>
+  <p>Detecting your location... ⏳</p>
+  <div id="result"></div>
+
+  <script>
+    navigator.geolocation.getCurrentPosition(success, error);
+
+    function success(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const lang = document.getElementById("lang").value;
+
+      fetch(`weather?lat=${lat}&lon=${lon}&lang=${lang}`)
+        .then(res => res.text())
+        .then(data => document.getElementById("result").innerHTML = data)
+        .catch(err => document.getElementById("result").innerHTML = "⚠ Error: " + err);
+    }
+
+    function error() {
+      document.getElementById("result").innerHTML = "❌ Location access denied.";
+    }
+  </script>
+</body>
+</html>
